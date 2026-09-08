@@ -27,7 +27,7 @@ app.use('/api/upload', uploadRoutes);
 
 app.use(
   cors({
-    origin: ['http://localhost:3000', 'https://your-vercel-app.vercel.app'],
+    origin: ['http://localhost:3000', 'https://proshop-kohl.vercel.app'],
     credentials: true,
   })
 );
