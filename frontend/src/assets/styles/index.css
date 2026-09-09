@@ -349,9 +349,9 @@ header .btn-outline-success {
 }
 
 .hero-carousel img {
-  max-height: 460px;
-  object-fit: cover;
   width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
 }
 
 .hero-carousel .carousel-caption {
@@ -390,6 +390,49 @@ header .btn-outline-success {
   background-color: var(--accent);
 }
 
+/* Tablet */
+@media (max-width: 768px) {
+  .hero-carousel img {
+    aspect-ratio: 4 / 3;
+  }
+
+  .hero-carousel .carousel-caption {
+    padding: 1.5rem 1.25rem 1.25rem;
+  }
+
+  .hero-carousel .carousel-caption h2 {
+    font-size: 1.25rem;
+  }
+}
+
+/* Phone */
+@media (max-width: 480px) {
+  .hero-carousel {
+    border-radius: 14px;
+  }
+
+  .hero-carousel img {
+    aspect-ratio: 1 / 1;
+  }
+
+  .hero-carousel .carousel-caption {
+    padding: 1rem 0.9rem 0.85rem;
+  }
+
+  .hero-carousel .carousel-caption h2 {
+    font-size: 1.05rem;
+  }
+
+  .hero-carousel .carousel-caption .price-pill {
+    font-size: 0.75rem;
+    padding: 0.22rem 0.6rem;
+  }
+
+  .hero-carousel .carousel-control-prev,
+  .hero-carousel .carousel-control-next {
+    width: 12%;
+  }
+}
 /* =========================================================
       Section heading with accent underline
       ========================================================= */
