@@ -392,10 +392,7 @@ header .btn-outline-success {
 
 /* Tablet */
 @media (max-width: 768px) {
-  .hero-carousel img {
-  }
-
-  .hero-carousel .carousel-caption {
+  .hero-carousel img .hero-carousel .carousel-caption {
     padding: 1.5rem 1.25rem 1.25rem;
   }
 
@@ -410,10 +407,7 @@ header .btn-outline-success {
     border-radius: 14px;
   }
 
-  .hero-carousel img {
-  }
-
-  .hero-carousel .carousel-caption {
+  .hero-carousel img .hero-carousel .carousel-caption {
     padding: 1rem 0.9rem 0.85rem;
   }
 
