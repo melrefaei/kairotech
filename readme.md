@@ -1,45 +1,24 @@
-# ProShop eCommerce Platform (v2)
+# ProShop eCommerce Platform — Deployed by Moelrefaei
 
-> eCommerce platform built with the MERN stack & Redux.
+> A full-featured MERN stack eCommerce platform, originally built by Brad Traversy, customized with a dark electric-blue UI theme and deployed live.
 
 <img src="./frontend/public/images/screens.png">
 
-This project is part of my [MERN Stack From Scratch | eCommerce Platform](https://www.traversymedia.com/mern-stack-from-scratch) course. It is a full-featured shopping cart with PayPal & credit/debit payments.
+## Credit
 
-This is version 2.0 of the app, which uses Redux Toolkit. The first version can be found [here](https://proshopdemo.dev)
+This project is based on [ProShop v2](https://github.com/bradtraversy/proshop-v2) by **Brad Traversy**, built as part of his [MERN Stack From Scratch](https://www.traversymedia.com/mern-stack-from-scratch) course. All core functionality, architecture, and backend logic come from that course — full credit to Brad for the original build and teaching.
 
-<!-- toc -->
+What I did on top of the course:
 
-- [Features](#features)
-- [Usage](#usage)
-  - [Env Variables](#env-variables)
-  - [Install Dependencies (frontend & backend)](#install-dependencies-frontend--backend)
-  - [Run](#run)
-- [Build & Deploy](#build--deploy)
-  - [Seed Database](#seed-database)
+- Deployed the backend (Express + MongoDB Atlas) on **Railway**
+- Deployed the frontend (React) separately on **Vercel**
+- Configured CORS and environment-based API routing so the split deployment works correctly
+- Redesigned the entire UI with a custom dark, electric-blue theme (new logo, typography, hover effects, redesigned product cards and hero carousel)
 
-* [Bug Fixes, corrections and code FAQ](#bug-fixes-corrections-and-code-faq)
-  - [BUG: Warnings on ProfileScreen](#bug-warnings-on-profilescreen)
-  - [BUG: Changing an uncontrolled input to be controlled](#bug-changing-an-uncontrolled-input-to-be-controlled)
-  - [BUG: All file types are allowed when updating product images](#bug-all-file-types-are-allowed-when-updating-product-images)
-  - [BUG: Throwing error from productControllers will not give a custom error response](#bug-throwing-error-from-productcontrollers-will-not-give-a-custom-error-response)
-    - [Original code](#original-code)
-  - [BUG: Bad responses not handled in the frontend](#bug-bad-responses-not-handled-in-the-frontend)
-    - [Example from PlaceOrderScreen.jsx](#example-from-placeorderscreenjsx)
-  - [BUG: After switching users, our new user gets the previous users cart](#bug-after-switching-users-our-new-user-gets-the-previous-users-cart)
-  - [BUG: Passing a string value to our `addDecimals` function](#bug-passing-a-string-value-to-our-adddecimals-function)
-  - [BUG: Token and Cookie expiration not handled in frontend](#bug-token-and-cookie-expiration-not-handled-in-frontend)
-  - [BUG: Calculation of prices as decimals gives odd results](#bug-calculation-of-prices-as-decimals-gives-odd-results)
-  - [FAQ: How do I use Vite instead of CRA?](#faq-how-do-i-use-vite-instead-of-cra)
-    - [Setting up the proxy](#setting-up-the-proxy)
-    - [Setting up linting](#setting-up-linting)
-    - [Vite outputs the build to /dist](#vite-outputs-the-build-to-dist)
-    - [Vite has a different script to run the dev server](#vite-has-a-different-script-to-run-the-dev-server)
-    - [A final note:](#a-final-note)
-  - [FIX: issues with LinkContainer](#fix-issues-with-linkcontainer)
-  * [License](#license)
+## Live Demo
 
-<!-- tocstop -->
+- Frontend: [proshop-kohl.vercel.app](https://proshop-kohl.vercel.app)
+- Backend API: [proshop-production-0a5b.up.railway.app](https://proshop-production-0a5b.up.railway.app)
 
 ## Features
 
@@ -56,78 +35,66 @@ This is version 2.0 of the app, which uses Redux Toolkit. The first version can 
 - Checkout process (shipping, payment method, etc)
 - PayPal / credit card integration
 - Database seeder (products & users)
+- Custom dark, electric-blue UI theme
 
-## Usage
-
-- Create a MongoDB database and obtain your `MongoDB URI` - [MongoDB Atlas](https://www.mongodb.com/cloud/atlas/register)
-- Create a PayPal account and obtain your `Client ID` - [PayPal Developer](https://developer.paypal.com/)
+## Running Locally
 
 ### Env Variables
 
-Rename the `.env.example` file to `.env` and add the following
-
-```
+Create a `.env` file in the root directory:
 NODE_ENV = development
 PORT = 5000
 MONGO_URI = your mongodb uri
-JWT_SECRET = 'abc123'
+JWT_SECRET = your_secret_here
 PAYPAL_CLIENT_ID = your paypal client id
 PAGINATION_LIMIT = 8
-```
 
-Change the JWT_SECRET and PAGINATION_LIMIT to what you want
+And a separate `.env` inside `/frontend`:
+DISABLE_ESLINT_PLUGIN=true
 
 ### Install Dependencies (frontend & backend)
 
-```
 npm install
 cd frontend
 npm install
-```
 
 ### Run
 
-```
-
-# Run frontend (:3000) & backend (:5000)
+Run frontend (:3000) & backend (:5000)
 npm run dev
 
-# Run backend only
+Run backend only
+
 npm run server
-```
-
-## Build & Deploy
-
-```
-# Create frontend prod build
-cd frontend
-npm run build
-```
 
 ### Seed Database
 
-You can use the following commands to seed the database with some sample users and products as well as destroy all data
+Import data
 
-```
-# Import data
 npm run data:import
 
-# Destroy data
-npm run data:destroy
-```
+Destroy data
 
-```
-Sample User Logins
+## npm run data:destroy
 
-admin@email.com (Admin)
-123456
+## How I Deployed This
 
-john@email.com (Customer)
-123456
+**Database:** Created a free MongoDB Atlas cluster, whitelisted `0.0.0.0/0` under Network Access (required since both Railway and Vercel use dynamic IPs), and used the connection string as `MONGO_URI`.
 
-jane@email.com (Customer)
-123456
-```
+**Backend (Railway):**
+
+1. Connected my GitHub repo to Railway
+2. Set the start command to `node backend/server.js`
+3. Added all backend env variables (`MONGO_URI`, `JWT_SECRET`, `PAYPAL_CLIENT_ID`, `PAYPAL_APP_SECRET`, `PAYPAL_API_URL`, `PAGINATION_LIMIT`, `NODE_ENV=production`)
+4. Generated a public domain under Settings → Networking
+
+**Frontend (Vercel):**
+
+1. Connected the same GitHub repo, set the project's Root Directory to `frontend`
+2. Added an environment variable `REACT_APP_API_URL` pointing to the Railway backend URL (as a **Config** type, not Secret, since it needs to be readable at build time)
+3. Deployed — Vercel auto-builds and redeploys on every push
+
+**CORS:** Since the frontend and backend live on different domains, `backend/server.js` explicitly allows the Vercel domain via the `cors` package, configured _before_ the API routes are registered (middleware order matters in Express).
 
 ---
 

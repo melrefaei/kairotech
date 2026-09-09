@@ -1,5 +1,326 @@
+/* =========================================================
+   ProShop — Dark / Electric-Blue Tech Marketplace Theme
+   Loaded after bootstrap.custom.css, so variables declared
+   here on :root override Bootstrap's defaults, and every
+   Bootstrap component that reads var(--bs-*) re-themes
+   automatically. Explicit overrides below handle the rest.
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  /* ---- Brand palette ---- */
+  --accent: #2f6fff;
+  --accent-rgb: 47, 111, 255;
+  --accent-light: #6d9bff;
+  --accent-dim: #1c48c4;
+  --accent-glow: rgba(47, 111, 255, 0.45);
+
+  --bg: #05070d;
+  --bg-elevated: #0b0f18;
+  --surface: #10141f;
+  --surface-2: #161b29;
+  --border: #212838;
+  --border-strong: #2c3547;
+
+  --text: #f2f4fa;
+  --text-muted: #99a2b8;
+  --text-dim: #656e85;
+
+  --font-heading: 'Space Grotesk', 'Inter', sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+}
+
+/* ---- Re-theme Bootstrap's core variables ---- */
+:root,
+[data-bs-theme='light'] {
+  --bs-body-bg: var(--bg);
+  --bs-body-bg-rgb: 5, 7, 13;
+  --bs-body-color: var(--text-muted);
+  --bs-body-color-rgb: 153, 162, 184;
+  --bs-body-font-family: var(--font-body);
+
+  --bs-emphasis-color: var(--text);
+  --bs-emphasis-color-rgb: 242, 244, 250;
+  --bs-heading-color: var(--text);
+
+  --bs-border-color: var(--border);
+  --bs-border-color-translucent: rgba(255, 255, 255, 0.08);
+
+  --bs-link-color: var(--accent-light);
+  --bs-link-color-rgb: var(--accent-rgb);
+  --bs-link-hover-color: var(--accent);
+  --bs-link-hover-color-rgb: var(--accent-rgb);
+
+  --bs-primary: var(--accent);
+  --bs-primary-rgb: var(--accent-rgb);
+
+  --bs-secondary-bg: var(--surface);
+  --bs-secondary-bg-rgb: 16, 20, 31;
+  --bs-tertiary-bg: var(--surface-2);
+  --bs-tertiary-bg-rgb: 22, 27, 41;
+
+  --bs-form-control-bg: var(--surface);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+body {
+  background: radial-gradient(
+      1200px 600px at 15% -10%,
+      rgba(47, 111, 255, 0.12),
+      transparent 60%
+    ),
+    radial-gradient(
+      900px 500px at 100% 0%,
+      rgba(47, 111, 255, 0.08),
+      transparent 55%
+    ),
+    var(--bg);
+  background-attachment: fixed;
+}
+
+h1,
+.h1,
+h2,
+.h2,
+h3,
+.h3,
+h4,
+.h4,
+h5,
+.h5,
+h6,
+.h6 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
 main {
   min-height: 80vh;
+}
+
+a {
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: none;
+}
+
+/* =========================================================
+      Header / Navbar
+      ========================================================= */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+}
+
+header .navbar {
+  background: rgba(11, 15, 24, 0.85) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  padding-top: 0.85rem;
+  padding-bottom: 0.85rem;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: var(--text) !important;
+  letter-spacing: -0.02em;
+}
+
+.brand-mark .logo-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--accent) 0%, #7b3cff 100%);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08) inset,
+    0 6px 16px rgba(47, 111, 255, 0.35);
+}
+
+.brand-mark .logo-badge svg {
+  width: 20px;
+  height: 20px;
+}
+
+header .nav-link {
+  font-weight: 500;
+  color: var(--text-muted) !important;
+  transition: color 0.15s ease;
+}
+
+header .nav-link:hover,
+header .nav-link:focus {
+  color: var(--text) !important;
+}
+
+header .dropdown-menu {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  padding: 0.4rem;
+}
+
+header .dropdown-item {
+  border-radius: 8px;
+  padding: 0.55rem 0.75rem;
+  color: var(--text-muted);
+}
+
+header .dropdown-item:hover,
+header .dropdown-item:focus {
+  background: rgba(var(--accent-rgb), 0.12);
+  color: var(--text);
+}
+
+.cart-badge {
+  background: linear-gradient(135deg, var(--accent), #6d9bff) !important;
+  box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.18);
+  font-weight: 700;
+}
+
+/* Search box */
+header form.d-flex {
+  gap: 0.5rem;
+  align-items: stretch;
+}
+
+header .form-control {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  min-width: 220px;
+}
+
+header .form-control::placeholder {
+  color: var(--text-dim);
+}
+
+header .form-control:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.2);
+}
+
+header .btn-outline-success {
+  --bs-btn-color: var(--accent-light);
+  --bs-btn-border-color: var(--border-strong);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--accent);
+  --bs-btn-hover-border-color: var(--accent);
+  --bs-btn-active-bg: var(--accent-dim);
+  --bs-btn-active-border-color: var(--accent-dim);
+  font-weight: 600;
+}
+
+/* =========================================================
+      Buttons
+      ========================================================= */
+.btn {
+  border-radius: 10px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.btn-primary {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--accent);
+  --bs-btn-border-color: var(--accent);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #4c82ff;
+  --bs-btn-hover-border-color: #4c82ff;
+  --bs-btn-active-bg: var(--accent-dim);
+  --bs-btn-active-border-color: var(--accent-dim);
+  --bs-btn-disabled-bg: var(--accent-dim);
+  --bs-btn-disabled-border-color: var(--accent-dim);
+  box-shadow: 0 8px 20px rgba(var(--accent-rgb), 0.28);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px rgba(var(--accent-rgb), 0.4);
+}
+
+.btn-light {
+  --bs-btn-color: var(--text);
+  --bs-btn-bg: var(--surface-2);
+  --bs-btn-border-color: var(--border-strong);
+  --bs-btn-hover-color: var(--text);
+  --bs-btn-hover-bg: var(--border-strong);
+  --bs-btn-hover-border-color: var(--border-strong);
+}
+
+/* =========================================================
+      Product cards / grid
+      ========================================================= */
+.card {
+  --bs-card-bg: var(--surface);
+  --bs-card-border-color: var(--border);
+  border-radius: 16px !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.card.product-card {
+  overflow: hidden;
+  position: relative;
+}
+
+.card.product-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(var(--accent-rgb), 0.55) !important;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(var(--accent-rgb), 0.25);
+}
+
+.card.product-card img {
+  border-radius: 12px;
+  background: #fff;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  padding: 0.75rem;
+}
+
+.product-title {
+  height: 2.5em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.product-price {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--accent-light);
 }
 
 .rating span {
@@ -7,47 +328,252 @@ main {
 }
 
 .rating svg {
-  color: #f8e825;
+  color: #f8c94a;
 }
 
 .rating-text {
   font-size: 0.8rem;
   font-weight: 600;
   padding-left: 0.5rem;
+  color: var(--text-dim);
 }
 
-.product-title {
-  height: 2.5em; /* Set a fixed height */
-  overflow: hidden; /* Hide overflow content */
-  text-overflow: ellipsis; /* Add ellipsis for long text */
-  white-space: nowrap; /* Prevent wrapping */
+/* =========================================================
+      Hero / Carousel
+      ========================================================= */
+.hero-carousel {
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  margin-bottom: 2.5rem !important;
 }
 
-table td,
-table th {
-  text-align: center;
+.hero-carousel img {
+  max-height: 460px;
+  object-fit: cover;
+  width: 100%;
 }
 
+.hero-carousel .carousel-caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  text-align: left;
+  padding: 2.5rem 2rem 1.75rem;
+  background: linear-gradient(
+    0deg,
+    rgba(2, 4, 10, 0.92) 0%,
+    rgba(2, 4, 10, 0.5) 55%,
+    transparent 100%
+  );
+}
+
+.hero-carousel .carousel-caption h2 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.6rem;
+  margin: 0;
+}
+
+.hero-carousel .carousel-caption .price-pill {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(var(--accent-rgb), 0.18);
+  border: 1px solid rgba(var(--accent-rgb), 0.5);
+  color: var(--accent-light);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.hero-carousel .carousel-indicators [data-bs-target] {
+  background-color: var(--accent);
+}
+
+/* =========================================================
+      Section heading with accent underline
+      ========================================================= */
+.section-heading {
+  position: relative;
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  margin-bottom: 1.75rem;
+}
+
+.section-heading::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -10px;
+  width: 56px;
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--accent), #7b3cff);
+}
+
+/* =========================================================
+      Forms
+      ========================================================= */
+.form-control,
+.form-select {
+  background-color: var(--surface) !important;
+  border-color: var(--border) !important;
+  color: var(--text) !important;
+  border-radius: 10px;
+}
+
+.form-control::placeholder {
+  color: var(--text-dim);
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.2) !important;
+}
+
+.form-label {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* =========================================================
+      List groups (checkout summary, order summary, etc.)
+      ========================================================= */
+.list-group-item {
+  background: transparent;
+  border-color: var(--border) !important;
+  color: var(--text-muted);
+}
+
+/* =========================================================
+      Alerts / Messages
+      ========================================================= */
+.alert {
+  border-radius: 12px;
+  border-width: 1px;
+}
+
+.alert-info {
+  background: rgba(var(--accent-rgb), 0.12);
+  border-color: rgba(var(--accent-rgb), 0.35);
+  color: var(--accent-light);
+}
+
+.alert-danger {
+  background: rgba(231, 76, 60, 0.12);
+  border-color: rgba(231, 76, 60, 0.35);
+  color: #ff8a80;
+}
+
+.alert-success {
+  background: rgba(24, 188, 156, 0.12);
+  border-color: rgba(24, 188, 156, 0.35);
+  color: #6fe3c9;
+}
+
+/* =========================================================
+      Pagination
+      ========================================================= */
+.pagination .page-link {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text-muted);
+  margin: 0 3px;
+  border-radius: 8px !important;
+}
+
+.pagination .page-item.active .page-link {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.pagination .page-link:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+/* =========================================================
+      Tables (admin lists)
+      ========================================================= */
+.table {
+  --bs-table-bg: transparent;
+  color: var(--text-muted);
+}
+
+.table thead th {
+  color: var(--text);
+  border-bottom-color: var(--border-strong) !important;
+  font-family: var(--font-heading);
+  font-weight: 600;
+}
+
+.table td,
+.table th {
+  border-color: var(--border) !important;
+}
+
+/* =========================================================
+      Review block
+      ========================================================= */
 .review {
   margin-top: 30px;
 }
 
 .review h2 {
-  font-size: 24px;
-  background: #f4f4f4;
-  padding: 10px;
-  border: 1px solid #ddd;
+  font-size: 1.4rem;
+  background: var(--surface);
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
 }
 
 .review button {
   margin-top: 10px;
 }
 
-.carousel-caption {
-  position: absolute;
-  width: 100%;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
+/* =========================================================
+      Footer
+      ========================================================= */
+footer {
+  background: var(--bg-elevated);
+  border-top: 1px solid var(--border);
+  margin-top: 3rem;
+}
+
+.footer-content {
+  padding: 2.2rem 0;
+}
+
+.footer-brand {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--text);
+  font-size: 1.05rem;
+}
+
+.footer-tagline {
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  margin-top: 0.25rem;
+}
+
+.footer-links a {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-left: 1.25rem;
+}
+
+.footer-links a:hover {
+  color: var(--accent-light);
+}
+
+.footer-copy {
+  color: var(--text-dim);
+  font-size: 0.8rem;
+  border-top: 1px solid var(--border);
+  padding-top: 1rem;
+  margin-top: 1.5rem;
 }

@@ -4,7 +4,7 @@ import Rating from './Rating';
 
 const Product = ({ product }) => {
   return (
-    <Card className='my-3 p-3 rounded'>
+    <Card className='my-3 p-3 rounded product-card'>
       <Link to={`/product/${product._id}`}>
         <Card.Img src={product.image} variant='top' />
       </Link>
@@ -12,7 +12,7 @@ const Product = ({ product }) => {
       <Card.Body>
         <Link to={`/product/${product._id}`}>
           <Card.Title as='div' className='product-title'>
-            <strong>{product.name}</strong>
+            {product.name}
           </Card.Title>
         </Link>
 
@@ -23,7 +23,9 @@ const Product = ({ product }) => {
           />
         </Card.Text>
 
-        <Card.Text as='h3'>${product.price}</Card.Text>
+        <Card.Text as='div' className='product-price fs-4'>
+          ${product.price}
+        </Card.Text>
       </Card.Body>
     </Card>
   );
