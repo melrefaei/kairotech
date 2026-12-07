@@ -13,13 +13,17 @@ import cors from 'cors';
 
 const port = process.env.PORT || 5000;
 
-connectDB();
-
 const app = express();
+
+const allowedOrigins = [
+  'http://localhost:3000',
+  'https://proshop-kohl.vercel.app',
+  ...(process.env.FRONTEND_URL ? [process.env.FRONTEND_URL] : []),
+];
 
 app.use(
   cors({
-    origin: ['http://localhost:3000', 'https://proshop-kohl.vercel.app'],
+    origin: allowedOrigins,
     credentials: true,
   })
 );
@@ -27,6 +31,19 @@ app.use(
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
+
+app.get('/api/health', (req, res) => {
+  res.json({ status: 'ok' });
+});
+
+app.use('/api', async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (error) {
+    next(error);
+  }
+});
 
 app.use('/api/products', productRoutes);
 app.use('/api/users', userRoutes);
@@ -37,7 +54,11 @@ app.get('/api/config/paypal', (req, res) =>
   res.send({ clientId: process.env.PAYPAL_CLIENT_ID })
 );
 
-if (process.env.NODE_ENV === 'production') {
+if (process.env.VERCEL) {
+  app.get('/', (req, res) => {
+    res.json({ message: 'KairoTech API is running' });
+  });
+} else if (process.env.NODE_ENV === 'production') {
   const __dirname = path.resolve();
   app.use('/uploads', express.static('/var/data/uploads'));
   app.use(express.static(path.join(__dirname, '/frontend/build')));
@@ -56,6 +77,10 @@ if (process.env.NODE_ENV === 'production') {
 app.use(notFound);
 app.use(errorHandler);
 
-app.listen(port, () =>
-  console.log(`Server running in ${process.env.NODE_ENV} mode on port ${port}`)
-);
+if (!process.env.VERCEL) {
+  app.listen(port, () =>
+    console.log(`Server running in ${process.env.NODE_ENV} mode on port ${port}`)
+  );
+}
+
+export default app;
