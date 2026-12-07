@@ -69,6 +69,17 @@ const LoginScreen = () => {
         <Button disabled={isLoading} type='submit' variant='primary'>
           Sign In
         </Button>
+        <Button
+          type='button'
+          variant='outline-secondary'
+          className='ms-2'
+          onClick={() => {
+            setEmail('john@email.com');
+            setPassword('123456');
+          }}
+        >
+          Fill Demo Shopper
+        </Button>
 
         {isLoading && <Loader />}
       </Form>

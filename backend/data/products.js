@@ -3,7 +3,7 @@ const products = [
     name: 'Airpods Wireless Bluetooth Headphones',
     image: '/images/airpods.jpg',
     description:
-      'Bluetooth technology lets you connect it with compatible devices wirelessly High-quality AAC audio offers immersive listening experience Built-in microphone allows you to take calls while working',
+      'Bluetooth 5.0 true wireless earbuds with up to 5 hours of listening per charge and 24 hours total with the charging case. Dual beamforming mics for clear voice calls; includes charging cable.',
     brand: 'Apple',
     category: 'Electronics',
     price: 89.99,
@@ -15,7 +15,7 @@ const products = [
     name: 'iPhone 13 Pro 256GB Memory',
     image: '/images/phone.jpg',
     description:
-      'Introducing the iPhone 13 Pro. A transformative triple-camera system that adds tons of capability without complexity. An unprecedented leap in battery life',
+      'Unlocked 256GB smartphone with a 6.1-inch OLED display, triple 12MP camera system (wide, ultra-wide, telephoto), and water-resistant matte glass finish. Includes USB-C fast charging cable.',
     brand: 'Apple',
     category: 'Electronics',
     price: 599.99,
@@ -24,11 +24,11 @@ const products = [
     numReviews: 8,
   },
   {
-    name: 'Cannon EOS 80D DSLR Camera',
+    name: 'Canon EOS 80D DSLR Camera',
     image: '/images/camera.jpg',
     description:
-      'Characterized by versatile imaging specs, the Canon EOS 80D further clarifies itself using a pair of robust focusing systems and an intuitive design',
-    brand: 'Cannon',
+      '24.2MP APS-C DSLR body with Dual Pixel CMOS autofocus, 1080p 60fps video, articulated touchscreen, and built-in Wi-Fi for quick file transfers. Ships with battery, charger, and neck strap.',
+    brand: 'Canon',
     category: 'Electronics',
     price: 929.99,
     countInStock: 5,
@@ -39,7 +39,7 @@ const products = [
     name: 'Sony Playstation 5',
     image: '/images/playstation.jpg',
     description:
-      'The ultimate home entertainment center starts with PlayStation. Whether you are into gaming, HD movies, television, music',
+      'High-speed SSD home console supporting 4K HDR output and smooth 60fps gameplay on supported titles. Includes one DualSense wireless controller, HDMI cable, and power cord.',
     brand: 'Sony',
     category: 'Electronics',
     price: 399.99,
@@ -51,7 +51,7 @@ const products = [
     name: 'Logitech G-Series Gaming Mouse',
     image: '/images/mouse.jpg',
     description:
-      'Get a better handle on your games with this Logitech LIGHTSYNC gaming mouse. The six programmable buttons allow customization for a smooth playing experience',
+      'Lightweight wired gaming mouse with adjustable optical sensor, 6 programmable buttons, low-drag cable, and onboard DPI profiles for both everyday desk work and gaming.',
     brand: 'Logitech',
     category: 'Electronics',
     price: 49.99,
@@ -63,7 +63,7 @@ const products = [
     name: 'Amazon Echo Dot 3rd Generation',
     image: '/images/alexa.jpg',
     description:
-      'Meet Echo Dot - Our most popular smart speaker with a fabric design. It is our most compact smart speaker that fits perfectly into small space',
+      'Compact fabric-wrapped smart speaker with far-field microphones, Bluetooth audio streaming, and a 3.5mm auxiliary output for external desk speakers. Powered via included wall adapter.',
     brand: 'Amazon',
     category: 'Electronics',
     price: 29.99,
