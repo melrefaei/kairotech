@@ -1,5 +1,5 @@
-import { Row, Col } from 'react-bootstrap';
-import { useParams } from 'react-router-dom';
+import { Row, Col , Form, Button} from 'react-bootstrap';
+import { useParams, useSearchParams } from 'react-router-dom';
 import { useGetProductsQuery } from '../slices/productsApiSlice';
 import { Link } from 'react-router-dom';
 import Product from '../components/Product';
@@ -11,10 +11,13 @@ import Meta from '../components/Meta';
 
 const HomeScreen = () => {
   const { pageNumber, keyword } = useParams();
-
+  const [searchParams, setSearchParams] = useSearchParams();
+  const category = searchParams.get('category') || '';
+  const sort = searchParams.get('sort') || '';
+  const updateFilter = (key, value) => { const next = new URLSearchParams(searchParams); if (value) { next.set(key, value); } else { next.delete(key); } setSearchParams(next); };
   const { data, isLoading, error } = useGetProductsQuery({
     keyword,
-    pageNumber,
+    pageNumber, category, sort
   });
 
   return (
@@ -35,7 +38,7 @@ const HomeScreen = () => {
       ) : (
         <>
           <Meta />
-          <h1 className='section-heading'>Latest Products</h1>
+          <div className='d-flex flex-wrap justify-content-center gap-3 py-2 px-3 mb-4 rounded border bg-light text-muted small'><span>48-hour dispatch</span><span aria-hidden='true'>•</span><span>14-day returns</span><span aria-hidden='true'>•</span><span>1-year local warranty</span></div><div className='d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4'><h1 className='section-heading mb-0'>{keyword ? `Results for "${keyword}"` : 'KairoTech Hardware & Desk Gear'}</h1><div className='d-flex flex-wrap align-items-center gap-2'><Button size='sm' variant={category === '' ? 'dark' : 'outline-secondary'} onClick={() => updateFilter('category', '')}>All</Button><Button size='sm' variant={category === 'Electronics' ? 'dark' : 'outline-secondary'} onClick={() => updateFilter('category', 'Electronics')}>Electronics</Button><Form.Select size='sm' aria-label='Sort products' style={{ width: 'auto' }} value={sort} onChange={(e) => updateFilter('sort', e.target.value)}><option value=''>Featured</option><option value='rating'>Top Rated</option><option value='price_asc'>Price: Low to High</option><option value='price_desc'>Price: High to Low</option></Form.Select></div></div>
           <Row>
             {data.products.map((product) => (
               <Col key={product._id} sm={12} md={6} lg={4} xl={3}>
