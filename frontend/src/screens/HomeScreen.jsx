@@ -39,7 +39,7 @@ const HomeScreen = () => {
         <>
           <Meta />
           <div className='kt-trust-bar'><span>48-hour dispatch</span><span aria-hidden='true'>•</span><span>14-day returns</span><span aria-hidden='true'>•</span><span>1-year local warranty</span></div><div className='d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4'><h1 className='section-heading mb-0'>{keyword ? `Results for "${keyword}"` : 'KairoTech Hardware & Desk Gear'}</h1><div className='d-flex flex-wrap align-items-center gap-2'><Button size='sm' variant={category === '' ? 'dark' : 'outline-secondary'} onClick={() => updateFilter('category', '')}>All</Button><Button size='sm' variant={category === 'Electronics' ? 'dark' : 'outline-secondary'} onClick={() => updateFilter('category', 'Electronics')}>Electronics</Button><Form.Select size='sm' aria-label='Sort products' style={{ width: 'auto' }} value={sort} onChange={(e) => updateFilter('sort', e.target.value)}><option value=''>Featured</option><option value='rating'>Top Rated</option><option value='price_asc'>Price: Low to High</option><option value='price_desc'>Price: High to Low</option></Form.Select></div></div>
-          <Row>
+          <Row className='g-4'>
             {data.products.map((product) => (
               <Col key={product._id} sm={12} md={6} lg={4} xl={4}>
                 <Product product={product} />

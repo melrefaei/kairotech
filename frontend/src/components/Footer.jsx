@@ -1,32 +1,32 @@
-import { Container, Row, Col } from 'react-bootstrap';
+import { Container } from 'react-bootstrap';
+import { Link } from 'react-router-dom';
 
 const Footer = () => {
-  const currentYear = new Date().getFullYear();
+  const year = new Date().getFullYear();
 
   return (
-    <footer>
-      <Container>
-        <div className='footer-content'>
-          <Row className='align-items-center'>
-            <Col md={6}>
-              <div className='footer-brand'>KairoTech</div>
-              <div className='footer-tagline'>
-                Tech, curated. Delivered fast.
-              </div>
-            </Col>
-            <Col md={6} className='text-md-end footer-links mt-3 mt-md-0'>
-              <a href='/'>Shop</a>
-              <a href='/cart'>Cart</a>
-              <a href='/login'>Account</a>
-            </Col>
-          </Row>
-          <div className='footer-copy text-center'>
-            &copy; {currentYear} KairoTech. All rights reserved. – Made by
-            Moelrefaei
+    <footer className='kt-footer'>
+      <Container className='kt-container'>
+        <div className='kt-footer-top'>
+          <div>
+            <div className='kt-footer-brand'>KairoTech</div>
+            <p className='kt-footer-tagline'>
+              Curated electronics, audio, and everyday desk gear. Fast delivery and transparent support.
+            </p>
           </div>
+          <nav className='kt-footer-links' aria-label='Footer navigation'>
+            <Link to='/'>Shop</Link>
+            <Link to='/cart'>Cart</Link>
+            <Link to='/login'>Account</Link>
+          </nav>
+        </div>
+        <div className='kt-footer-bottom'>
+          <span>&copy; {year} KairoTech. All rights reserved.</span>
+          <span>Built by Mohamed Elrefaei</span>
         </div>
       </Container>
     </footer>
   );
 };
+
 export default Footer;

@@ -6,6 +6,7 @@ import { useLogoutMutation } from '../slices/usersApiSlice';
 import { logout } from '../slices/authSlice';
 import SearchBox from './SearchBox';
 import { resetCart } from '../slices/cartSlice';
+import ThemeToggle from './ThemeToggle';
 
 const LogoMark = () => (
   <span className='logo-badge'>
@@ -42,7 +43,7 @@ const Header = () => {
 
   return (
     <header>
-      <Navbar variant='dark' expand='lg' collapseOnSelect>
+      <Navbar className='kt-navbar'  expand='lg' collapseOnSelect>
         <Container>
           <Navbar.Brand as={Link} to='/' className='brand-mark'>
             <LogoMark />
@@ -95,6 +96,7 @@ const Header = () => {
                   </NavDropdown.Item>
                 </NavDropdown>
               )}
+                          <ThemeToggle />
             </Nav>
           </Navbar.Collapse>
         </Container>
