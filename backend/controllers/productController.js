@@ -5,20 +5,37 @@ import Product from '../models/productModel.js';
 // @route   GET /api/products
 // @access  Public
 const getProducts = asyncHandler(async (req, res) => {
-  const pageSize = process.env.PAGINATION_LIMIT;
+const pageSize = Number(process.env.PAGINATION_LIMIT) || 8;
   const page = Number(req.query.pageNumber) || 1;
 
-  const keyword = req.query.keyword
-    ? {
-        name: {
-          $regex: req.query.keyword,
-          $options: 'i',
-        },
-      }
-    : {};
+  const escapedKeyword = req.query.keyword
+    ? req.query.keyword.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+    : '';
 
-  const count = await Product.countDocuments({ ...keyword });
-  const products = await Product.find({ ...keyword })
+  const filter = {};
+  if (escapedKeyword) {
+    filter.name = {
+      $regex: escapedKeyword,
+      $options: 'i',
+    };
+  }
+  if (req.query.category) {
+    filter.category = req.query.category;
+  }
+  if (req.query.inStock === 'true') {
+    filter.countInStock = { $gt: 0 };
+  }
+
+  const sortOptions = {
+    price_asc: { price: 1 },
+    price_desc: { price: -1 },
+    rating: { rating: -1 },
+  };
+  const sort = sortOptions[req.query.sort] || {};
+
+  const count = await Product.countDocuments(filter);
+  const products = await Product.find(filter)
+    .sort(sort)
     .limit(pageSize)
     .skip(pageSize * (page - 1));
 
@@ -73,13 +90,13 @@ const updateProduct = asyncHandler(async (req, res) => {
   const product = await Product.findById(req.params.id);
 
   if (product) {
-    product.name = name;
-    product.price = price;
-    product.description = description;
-    product.image = image;
-    product.brand = brand;
-    product.category = category;
-    product.countInStock = countInStock;
+    product.name = name ?? product.name;
+    product.price = price ?? product.price;
+    product.description = description ?? product.description;
+    product.image = image ?? product.image;
+    product.brand = brand ?? product.brand;
+    product.category = category ?? product.category;
+    product.countInStock = countInStock ?? product.countInStock;
 
     const updatedProduct = await product.save();
     res.json(updatedProduct);
