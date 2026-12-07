@@ -1,6 +1,7 @@
 import path from 'path';
 import express from 'express';
 import multer from 'multer';
+import { protect, admin } from '../middleware/authMiddleware.js';
 
 const router = express.Router();
 
@@ -30,13 +31,16 @@ function fileFilter(req, file, cb) {
   }
 }
 
-const upload = multer({ storage, fileFilter });
+const upload = multer({ storage, fileFilter, limits: { fileSize: 5 * 1024 * 1024 } });
 const uploadSingleImage = upload.single('image');
 
-router.post('/', (req, res) => {
+router.post('/', protect, admin, (req, res) => {
   uploadSingleImage(req, res, function (err) {
     if (err) {
       return res.status(400).send({ message: err.message });
+    }
+    if (!req.file) {
+      return res.status(400).send({ message: 'No image file provided' });
     }
 
     res.status(200).send({

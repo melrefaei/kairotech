@@ -46,7 +46,7 @@ const Header = () => {
         <Container>
           <Navbar.Brand as={Link} to='/' className='brand-mark'>
             <LogoMark />
-            ProShop
+           KairoTech
           </Navbar.Brand>
           <Navbar.Toggle aria-controls='basic-navbar-nav' />
           <Navbar.Collapse id='basic-navbar-nav'>

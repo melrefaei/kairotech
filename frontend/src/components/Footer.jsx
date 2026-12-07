@@ -9,7 +9,7 @@ const Footer = () => {
         <div className='footer-content'>
           <Row className='align-items-center'>
             <Col md={6}>
-              <div className='footer-brand'>ProShop</div>
+              <div className='footer-brand'>KairoTech</div>
               <div className='footer-tagline'>
                 Tech, curated. Delivered fast.
               </div>
@@ -21,7 +21,7 @@ const Footer = () => {
             </Col>
           </Row>
           <div className='footer-copy text-center'>
-            &copy; {currentYear} ProShop. All rights reserved. — Made by
+            &copy; {currentYear} KairoTech. All rights reserved. – Made by
             Moelrefaei
           </div>
         </div>
