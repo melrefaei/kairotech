@@ -10,10 +10,9 @@ Full-stack e-commerce web application built with React, Redux Toolkit (RTK Query
 
 ## Screenshots
 
-| Desktop View |                                                          Mobile View                                                          |
-| :----------: | :---------------------------------------------------------------------------------------------------------------------------: |
-|              | &lt;img src=&quot;./docs/screenshots/mobile.png&quot; alt=&quot;KairoTech Mobile Storefront&quot; width=&quot;240&quot; /&gt; |
-
+| Desktop View | Mobile View |
+| :---: | :---: |
+| <img src="./docs/screenshots/desktop.png" alt="KairoTech Desktop Storefront" width="600" /> | <img src="./docs/screenshots/mobile.png" alt="KairoTech Mobile Storefront" width="220" /> |
 ## Tech Stack
 
 - **Frontend:** React (Create React App), React Router v6, Redux Toolkit & RTK Query, React Bootstrap, Custom CSS Design System (Light & Dark themes)
