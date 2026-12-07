@@ -261,7 +261,7 @@ header form button[type='submit']:hover {
 }
 
 .kt-hero-copy {
-  padding: clamp(28px, 4.5vw, 56px);
+  padding: clamp(28px, 4.5vw, 56px) clamp(28px, 4.5vw, 56px) clamp(28px, 4.5vw, 56px) clamp(58px, 5.8vw, 76px);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -482,15 +482,16 @@ main .btn-light {
   aspect-ratio: 4 / 3;
   width: 100%;
   background: var(--kt-stage);
-  padding: 20px;
+  padding: 0;
   overflow: hidden;
 }
 
 .kt-card-img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  mix-blend-mode: var(--kt-img-blend);
+  object-fit: cover;
+  object-position: center;
+  mix-blend-mode: normal;
   transition: transform 0.3s ease;
 }
 
@@ -850,5 +851,38 @@ main .btn-light {
   .kt-footer-bottom {
     flex-direction: column;
     align-items: flex-start;
+  }
+}
+
+/* KairoTech Polish & Empty State */
+.kt-trust-sep {
+  color: var(--kt-muted);
+  opacity: 0.7;
+  user-select: none;
+}
+
+.kt-empty-state {
+  background: var(--kt-surface);
+  border: 1px dashed var(--kt-border-strong);
+  border-radius: 16px;
+  padding: 48px 24px;
+  text-align: center;
+  margin: 12px 0 28px;
+}
+
+@media (max-width: 991px) and (min-width: 768px) {
+  .kt-hero-copy {
+    padding-left: 56px;
+  }
+}
+
+@media (max-width: 767px) {
+  .kt-trust-sep {
+    display: none;
+  }
+
+  .kt-trust-bar {
+    flex-direction: row;
+    gap: 6px 18px;
   }
 }

@@ -22,7 +22,11 @@ const LoginScreen = () => {
 
   const { search } = useLocation();
   const sp = new URLSearchParams(search);
-  const redirect = sp.get('redirect') || '/';
+  const rawRedirect = sp.get('redirect') || '/';
+  const redirect =
+    rawRedirect.startsWith('/') && !rawRedirect.startsWith('//')
+      ? rawRedirect
+      : '/';
 
   useEffect(() => {
     if (userInfo) {
@@ -87,7 +91,7 @@ const LoginScreen = () => {
       <Row className='py-3'>
         <Col>
           New Customer?{' '}
-          <Link to={redirect ? `/register?redirect=${redirect}` : '/register'}>
+          <Link to={redirect ? `/register?redirect=${encodeURIComponent(redirect)}` : '/register'}>
             Register
           </Link>
         </Col>

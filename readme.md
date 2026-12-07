@@ -37,7 +37,9 @@
    MONGO_URI=your_mongodb_connection_string
    JWT_SECRET=your_jwt_secret
    PAYPAL_CLIENT_ID=your_paypal_client_id
-   CLIENT_URL=http://localhost:3000
+PAYPAL_APP_SECRET=your_paypal_sandbox_secret
+PAYPAL_API_URL=https://api-m.sandbox.paypal.com
+   FRONTEND_URL=http://localhost:3000
    ```
 
 3. Seed the database with sample products and users:
@@ -58,7 +60,7 @@ Deploy the backend API and React frontend as two separate Vercel projects:
 
 1. **Backend Project:**
    - Import the repository in Vercel with the root directory set to `.`.
-   - Set environment variables: `NODE_ENV=production`, `MONGO_URI`, `JWT_SECRET`, `PAYPAL_CLIENT_ID`, and `CLIENT_URL` (your deployed frontend URL).
+   - Set environment variables: `NODE_ENV=production`, `MONGO_URI`, `JWT_SECRET`, `PAYPAL_CLIENT_ID`, and `FRONTEND_URL` (your deployed frontend URL).
    - Deploy the Express API.
 
 2. **Frontend Project:**
@@ -71,8 +73,8 @@ Deploy the backend API and React frontend as two separate Vercel projects:
 <!-- Replace placeholders with live deployment screenshots -->
 | Home & Featured Gear | Product Details |
 | :---: | :---: |
-| ![Home Screenshot](docs/screenshots/home-placeholder.png) | ![Product Screenshot](docs/screenshots/product-placeholder.png) |
+| _Pending: add `docs/screenshots/home-placeholder.png` (Home Screenshot)_ | _Pending: add `docs/screenshots/product-placeholder.png` (Product Screenshot)_ |
 
 | Cart & Checkout | Admin Dashboard |
 | :---: | :---: |
-| ![Cart Screenshot](docs/screenshots/cart-placeholder.png) | ![Admin Screenshot](docs/screenshots/admin-placeholder.png) |
+| _Pending: add `docs/screenshots/cart-placeholder.png` (Cart Screenshot)_ | _Pending: add `docs/screenshots/admin-placeholder.png` (Admin Screenshot)_ |

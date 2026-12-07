@@ -6,10 +6,12 @@ import Product from '../models/productModel.js';
 // @access  Public
 const getProducts = asyncHandler(async (req, res) => {
 const pageSize = Number(process.env.PAGINATION_LIMIT) || 8;
-  const page = Number(req.query.pageNumber) || 1;
+  const page = Math.max(1, Math.floor(Number(req.query.pageNumber)) || 1);
+  const safeKeyword = typeof req.query.keyword === 'string' ? req.query.keyword.trim() : '';
+  const safeCategory = typeof req.query.category === 'string' ? req.query.category.trim() : '';
 
-  const escapedKeyword = req.query.keyword
-    ? req.query.keyword.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  const escapedKeyword = safeKeyword
+    ? safeKeyword.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
     : '';
 
   const filter = {};
@@ -19,8 +21,8 @@ const pageSize = Number(process.env.PAGINATION_LIMIT) || 8;
       $options: 'i',
     };
   }
-  if (req.query.category) {
-    filter.category = req.query.category;
+  if (safeCategory) {
+    filter.category = safeCategory;
   }
   if (req.query.inStock === 'true') {
     filter.countInStock = { $gt: 0 };
@@ -127,6 +129,16 @@ const deleteProduct = asyncHandler(async (req, res) => {
 const createProductReview = asyncHandler(async (req, res) => {
   const { rating, comment } = req.body;
 
+  const numericRating = Number(rating);
+  if (!Number.isFinite(numericRating) || numericRating < 1 || numericRating > 5) {
+    res.status(400);
+    throw new Error('Rating must be a number between 1 and 5');
+  }
+  if (typeof comment !== 'string' || !comment.trim()) {
+    res.status(400);
+    throw new Error('Please provide a review comment');
+  }
+
   const product = await Product.findById(req.params.id);
 
   if (product) {
@@ -141,8 +153,8 @@ const createProductReview = asyncHandler(async (req, res) => {
 
     const review = {
       name: req.user.name,
-      rating: Number(rating),
-      comment,
+      rating: numericRating,
+      comment: comment.trim(),
       user: req.user._id,
     };
 
@@ -166,7 +178,12 @@ const createProductReview = asyncHandler(async (req, res) => {
 // @route   GET /api/products/top
 // @access  Public
 const getTopProducts = asyncHandler(async (req, res) => {
-  const products = await Product.find({}).sort({ rating: -1 }).limit(3);
+  let products = await Product.find({ countInStock: { $gt: 0 } })
+    .sort({ rating: -1 })
+    .limit(3);
+  if (products.length === 0) {
+    products = await Product.find({}).sort({ rating: -1 }).limit(3);
+  }
 
   res.json(products);
 });

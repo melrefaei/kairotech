@@ -10,7 +10,7 @@ import ThemeToggle from './ThemeToggle';
 
 const LogoMark = () => (
   <span className='logo-badge'>
-    <svg viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'>
+    <svg viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg' aria-hidden='true'>
       <path
         d='M13.2 2.4 4.8 13.6h5.6l-1.6 8L18.4 10.4h-5.6l1.6-8Z'
         fill='#fff'
@@ -31,13 +31,14 @@ const Header = () => {
   const logoutHandler = async () => {
     try {
       await logoutApiCall().unwrap();
+    } catch (err) {
+      console.error(err);
+    } finally {
       dispatch(logout());
       // NOTE: here we need to reset cart state for when a user logs out so the next
       // user doesn't inherit the previous users cart and shipping
       dispatch(resetCart());
       navigate('/login');
-    } catch (err) {
-      console.error(err);
     }
   };
 

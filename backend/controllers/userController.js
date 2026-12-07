@@ -8,7 +8,12 @@ import User from '../models/userModel.js';
 const authUser = asyncHandler(async (req, res) => {
   const { email, password } = req.body;
 
-  const user = await User.findOne({ email });
+  if (typeof email !== 'string' || typeof password !== 'string') {
+    res.status(400);
+    throw new Error('Please provide a valid email and password');
+  }
+
+  const user = await User.findOne({ email: email.trim() });
 
   if (user && (await user.matchPassword(password))) {
     generateToken(res, user._id);
@@ -31,7 +36,23 @@ const authUser = asyncHandler(async (req, res) => {
 const registerUser = asyncHandler(async (req, res) => {
   const { name, email, password } = req.body;
 
-  const userExists = await User.findOne({ email });
+  if (
+    typeof name !== 'string' ||
+    !name.trim() ||
+    typeof email !== 'string' ||
+    !email.trim() ||
+    typeof password !== 'string'
+  ) {
+    res.status(400);
+    throw new Error('Please provide valid name, email, and password');
+  }
+
+  if (password.length < 6) {
+    res.status(400);
+    throw new Error('Password must be at least 6 characters');
+  }
+
+  const userExists = await User.findOne({ email: email.trim() });
 
   if (userExists) {
     res.status(400);
@@ -98,9 +119,27 @@ const updateUserProfile = asyncHandler(async (req, res) => {
 
   if (user) {
     user.name = req.body.name || user.name;
-    user.email = req.body.email || user.email;
+    if (req.body.email !== undefined) {
+      if (typeof req.body.email !== 'string' || !req.body.email.trim()) {
+        res.status(400);
+        throw new Error('Please provide a valid email address');
+      }
+      const nextEmail = req.body.email.trim();
+      if (nextEmail.toLowerCase() !== user.email.toLowerCase()) {
+        const emailTaken = await User.findOne({ email: nextEmail });
+        if (emailTaken && emailTaken._id.toString() !== user._id.toString()) {
+          res.status(400);
+          throw new Error('Email address is already in use');
+        }
+      }
+      user.email = nextEmail;
+    }
 
     if (req.body.password) {
+      if (typeof req.body.password !== 'string' || req.body.password.length < 6) {
+        res.status(400);
+        throw new Error('Password must be at least 6 characters');
+      }
       user.password = req.body.password;
     }
 
@@ -167,7 +206,11 @@ const updateUser = asyncHandler(async (req, res) => {
   if (user) {
     user.name = req.body.name || user.name;
     user.email = req.body.email || user.email;
-    user.isAdmin = Boolean(req.body.isAdmin);
+    if (typeof req.body.isAdmin === 'boolean') {
+      user.isAdmin = req.body.isAdmin;
+    } else if (req.body.isAdmin === 'true' || req.body.isAdmin === 'false') {
+      user.isAdmin = req.body.isAdmin === 'true';
+    }
 
     const updatedUser = await user.save();
 

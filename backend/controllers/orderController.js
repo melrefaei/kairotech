@@ -21,23 +21,34 @@ const addOrderItems = asyncHandler(async (req, res) => {
 
     // get the ordered items from our database
     const itemsFromDB = await Product.find({
-      _id: { $in: orderItems.map((x) => x._id) },
+      _id: { $in: orderItems.map((x) => x.product || x._id) },
     });
 
     // map over the order items and use the price from our items from database
     const dbOrderItems = orderItems.map((itemFromClient) => {
+      const productId = itemFromClient.product || itemFromClient._id;
       const matchingItemFromDB = itemsFromDB.find(
-        (itemFromDB) => itemFromDB._id.toString() === itemFromClient._id
+        (itemFromDB) => itemFromDB._id.toString() === String(productId)
       );
       if (!matchingItemFromDB) {
         res.status(404);
-        throw new Error(`Product not found: ${itemFromClient._id}`);
+        throw new Error('One or more ordered products could not be found');
+      }
+      const qty = Number(itemFromClient.qty);
+      if (!Number.isInteger(qty) || qty < 1) {
+        res.status(400);
+        throw new Error(`Invalid quantity for ${matchingItemFromDB.name}`);
+      }
+      if (qty > matchingItemFromDB.countInStock) {
+        res.status(400);
+        throw new Error(`Insufficient stock for ${matchingItemFromDB.name}`);
       }
       return {
-        ...itemFromClient,
-        product: itemFromClient._id,
+        name: matchingItemFromDB.name,
+        qty,
+        image: matchingItemFromDB.image,
         price: matchingItemFromDB.price,
-        _id: undefined,
+        product: matchingItemFromDB._id,
       };
     });
 
@@ -56,7 +67,38 @@ const addOrderItems = asyncHandler(async (req, res) => {
       totalPrice,
     });
 
-    const createdOrder = await order.save();
+    // Atomically reserve stock to prevent overselling
+    const decrementedItems = [];
+    for (const item of dbOrderItems) {
+      const updated = await Product.updateOne(
+        { _id: item.product, countInStock: { $gte: item.qty } },
+        { $inc: { countInStock: -item.qty } }
+      );
+      if (updated.modifiedCount === 0) {
+        for (const prev of decrementedItems) {
+          await Product.updateOne(
+            { _id: prev.product },
+            { $inc: { countInStock: prev.qty } }
+          );
+        }
+        res.status(400);
+        throw new Error(`Insufficient stock for ${item.name}`);
+      }
+      decrementedItems.push(item);
+    }
+
+    let createdOrder;
+    try {
+      createdOrder = await order.save();
+    } catch (saveErr) {
+      for (const prev of decrementedItems) {
+        await Product.updateOne(
+          { _id: prev.product },
+          { $inc: { countInStock: prev.qty } }
+        );
+      }
+      throw saveErr;
+    }
 
     res.status(201).json(createdOrder);
   }
@@ -112,6 +154,15 @@ const updateOrderToPaid = asyncHandler(async (req, res) => {
   const order = await Order.findById(req.params.id);
 
   if (order) {
+    const ownerId = (order.user?._id || order.user).toString();
+    if (ownerId !== req.user._id.toString() && !req.user.isAdmin) {
+      res.status(403);
+      throw new Error('Not authorized to pay for this order');
+    }
+    if (order.isPaid) {
+      res.status(400);
+      throw new Error('Order is already paid');
+    }
     // check the correct amount was paid
     const paidCorrectAmount =Math.abs(Number(order.totalPrice) - Number(value)) <= 0.01;
     if (!paidCorrectAmount) throw new Error('Incorrect amount paid');
@@ -122,7 +173,7 @@ const updateOrderToPaid = asyncHandler(async (req, res) => {
       id: req.body.id,
       status: req.body.status,
       update_time: req.body.update_time,
-      email_address: req.body.payer.email_address,
+      email_address: req.body.payer?.email_address,
     };
 
     const updatedOrder = await order.save();
@@ -135,7 +186,7 @@ const updateOrderToPaid = asyncHandler(async (req, res) => {
 });
 
 // @desc    Update order to delivered
-// @route   GET /api/orders/:id/deliver
+// @route   PUT /api/orders/:id/deliver
 // @access  Private/Admin
 const updateOrderToDelivered = asyncHandler(async (req, res) => {
   const order = await Order.findById(req.params.id);

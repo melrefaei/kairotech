@@ -18,8 +18,8 @@ const storage = multer.diskStorage({
 });
 
 function fileFilter(req, file, cb) {
-  const filetypes = /jpe?g|png|webp/;
-  const mimetypes = /image\/jpe?g|image\/png|image\/webp/;
+  const filetypes = /^\.?(jpe?g|png|webp)$/i;
+  const mimetypes = /^image\/(jpe?g|png|webp)$/i;
 
   const extname = filetypes.test(path.extname(file.originalname).toLowerCase());
   const mimetype = mimetypes.test(file.mimetype);
@@ -34,7 +34,16 @@ function fileFilter(req, file, cb) {
 const upload = multer({ storage, fileFilter, limits: { fileSize: 5 * 1024 * 1024 } });
 const uploadSingleImage = upload.single('image');
 
-router.post('/', protect, admin, (req, res) => {
+const blockServerlessDiskUpload = (req, res, next) => {
+  if (process.env.VERCEL) {
+    return res.status(501).json({
+      message: 'Local disk uploads are disabled on Vercel serverless. Configure Cloudinary, S3, or Vercel Blob for production uploads.',
+    });
+  }
+  return next();
+};
+
+router.post('/', blockServerlessDiskUpload, protect, admin, (req, res) => {
   uploadSingleImage(req, res, function (err) {
     if (err) {
       return res.status(400).send({ message: err.message });
@@ -45,7 +54,7 @@ router.post('/', protect, admin, (req, res) => {
 
     res.status(200).send({
       message: 'Image uploaded successfully',
-      image: `/${req.file.path}`,
+      image: `/${req.file.path.replace(/\\/g, '/')}`,
     });
   });
 });

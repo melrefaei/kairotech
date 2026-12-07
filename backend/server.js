@@ -6,6 +6,7 @@ dotenv.config();
 import connectDB from './config/db.js';
 import productRoutes from './routes/productRoutes.js';
 import userRoutes from './routes/userRoutes.js';
+import { authRateLimiter } from './middleware/rateLimitMiddleware.js';
 import orderRoutes from './routes/orderRoutes.js';
 import uploadRoutes from './routes/uploadRoutes.js';
 import { notFound, errorHandler } from './middleware/errorMiddleware.js';
@@ -15,9 +16,23 @@ const port = process.env.PORT || 5000;
 
 const app = express();
 
+// KairoTech security headers
+app.disable('x-powered-by');
+app.set('trust proxy', 1);
+app.use((req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'DENY');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+  if (process.env.NODE_ENV === 'production') {
+    res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+  }
+  next();
+});
+
 const allowedOrigins = [
   'http://localhost:3000',
-  'https://proshop-kohl.vercel.app',
+  'https://kairotechstore.vercel.app',
   ...(process.env.FRONTEND_URL ? [process.env.FRONTEND_URL] : []),
 ];
 
@@ -46,6 +61,8 @@ app.use('/api', async (req, res, next) => {
 });
 
 app.use('/api/products', productRoutes);
+app.post('/api/users/auth', authRateLimiter);
+app.post('/api/users', authRateLimiter);
 app.use('/api/users', userRoutes);
 app.use('/api/orders', orderRoutes);
 app.use('/api/upload', uploadRoutes);
